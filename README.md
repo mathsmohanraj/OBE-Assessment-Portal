@@ -7,8 +7,9 @@ This page accompanies the manuscript of the same title. It describes the portal 
 The portal is a Google Apps Script web application.
 🔗 **[Open the demonstration portal](https://script.google.com/macros/s/AKfycbxZfC6UHTQwoZ9SDChVPjQ5WFWQA95mNajSa1SO7gYFrjnM0KJf4-7jMZyEkfeb3hpC/exec)**
 
-- The demonstration ("Demo Institute") contains **dummy data only**.
-- **Login details for reviewers are given in the cover letter** submitted with the manuscript. They are not published here.
+- The demonstration uses a fictitious institution ("Demo Institute") and sample question papers.
+- **A reviewer account (staff login) is given in the cover letter** submitted with the manuscript. Its details are not published here.
+- The reviewer account has permission to generate questions from a syllabus. It has no access to the admin dashboard, where staff accounts and evaluation records are kept.
 
 ## 🧠 How graph coloring is used
 
@@ -30,14 +31,14 @@ The selection algorithm works in four phases:
 
 ## 🛠️ How to test the portal
 
-1. Open the demonstration link. Select **Admin** on the login page and enter the admin details from the cover letter.
-2. Open the **"✨ AI Syllabus Gen"** tab.
+1. Open the demonstration link and log in with the reviewer account from the cover letter (staff login).
+2. Click **"📖 Open AI Syllabus"**.
 3. Choose the paper settings and the question-paper set.
 4. Paste the sample syllabus given below into the input box (Step 1).
 5. Click **"1. Generate Editor Boxes"**.
 6. To run the selection algorithm of the manuscript, click **"🎨 Graph Coloring — Fill All Parts (A, B, C × 3 Sets)"**. The **"✨ Auto-Fill Part A / B / C"** buttons fill a single part.
 7. Check the **"📊 Live OBE Tracker"** and the **"📊 OBE Quality Report"** for the CO and Bloom-level distribution.
-8. Every question remains editable. The **"✨ Gemini AI"** button next to a question regenerates that question.
+8. Every question remains editable. The **"✨ Gemini AI"** button next to a question regenerates that question, and the **"🔀 Shift"** button lists replacement candidates together with their largest similarity to the rest of the set.
 9. Click **"3. 🖨 Print View"** for the A4 paper. **"Teacher View (Show Answer Keys)"** shows the generated answer keys.
 
 **Notes for testing**
@@ -69,26 +70,30 @@ If GitHub's PDF preview shows an error, please download the file and open it loc
 
 ## 📝 Sample syllabus for testing
 
-**Course Code:** YMA103
-**Course Name:** GRAPH THEORY (M.Sc Mathematics)
+Copy the text below (GitHub shows a copy button at its top-right corner) and paste it into the syllabus box opened by **"📖 Open AI Syllabus"**. The same syllabus is given as a PDF in [`Validation Proofs/Demo_Syllabus.pdf`](./Validation%20Proofs/Demo_Syllabus.pdf).
 
-**Unit 1: Basic Results**
+```text
+Course Code: YMA103
+Course Name: GRAPH THEORY (M.Sc Mathematics)
+
+Unit 1: Basic Results
 Basic Concepts - Subgraphs - Degrees of Vertices - Paths and Connectedness - Operations on Graphs - Directed Graphs: Basic Concepts - Tournaments.
 
-**Unit 2: Connectivity**
+Unit 2: Connectivity
 Vertex Cuts and Edge Cuts - Connectivity and Edge Connectivity - Trees: Definitions, Characterization and Simple Properties - Counting the Number of Spanning Trees - Cayley's Formula.
 
-**Unit 3: Independent Sets and Matchings**
+Unit 3: Independent Sets and Matchings
 Vertex Independent Sets and Vertex Coverings - Edge Independent Sets - Matchings and Factors - Eulerian Graphs - Hamiltonian Graphs.
 
-**Unit 4: Graph Colourings**
+Unit 4: Graph Colourings
 Vertex Colouring - Critical Graphs - Triangle Free Graphs - Edge Colourings of Graphs - Chromatic Polynomials.
 
-**Unit 5: Planarity**
+Unit 5: Planarity
 Planar and Nonplanar Graphs - Euler Formula and its Consequences - K5 and K3,3 are Nonplanar Graphs - Dual of a Plane Graph - The Four-Colour Theorem and the Heawood Five-Colour Theorem - Kuratowski's Theorem.
+```
 
 ## 🔒 Source code and data
 
 - The source code of the portal is not published.
-- The demonstration contains dummy data only.
+- The demonstration uses a fictitious institution and sample question papers.
 - The anonymized ratings, the logs of the portal runs and the analysis scripts are available from the corresponding author on reasonable request, as stated in the manuscript.
