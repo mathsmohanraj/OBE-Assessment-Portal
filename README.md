@@ -25,7 +25,7 @@ The selection algorithm works in four phases:
 1. It grows the pool with the language model and colors the conflict graph with a DSatur-based greedy method.
 2. If the sets are incomplete, it raises the threshold step by step (0.85, 0.87, 0.89, 0.91, 0.92).
 3. If they are still incomplete, it generates more questions for the missing tiers.
-4. As a last resort, it fills the remaining places and reports these questions as forced, so that the teacher can review them.
+4. As a last resort, it fills the remaining places from the unused questions and reports these questions as forced, so that the teacher can review them. If no unused question is left, a place stays empty and the portal says so; the teacher can fill it with the **"🔀 Shift"** button.
 
 **What is guaranteed, and what is not.** When no question is forced, the questions within each set are conflict-free *with respect to the similarity measure*, and every complete set meets the Bloom-tier minimums. Similarity is only a proxy for "the same concept". In the faculty evaluation reported in the manuscript, it did not reliably match the teachers' judgments. The selected paper is therefore a draft, and every question should be reviewed by the setter.
 
@@ -36,20 +36,23 @@ The selection algorithm works in four phases:
 3. Choose the paper settings and the question-paper set.
 4. Paste the sample syllabus given below into the input box (Step 1).
 5. Click **"1. Generate Editor Boxes"**.
-6. To run the selection algorithm of the manuscript, click **"🎨 Graph Coloring — Fill All Parts (A, B, C × 3 Sets)"**. The **"✨ Auto-Fill Part A / B / C"** buttons fill a single part.
-7. Check the **"📊 Live OBE Tracker"** and the **"📊 OBE Quality Report"** for the CO and Bloom-level distribution.
-8. Every question remains editable. The **"✨ Gemini AI"** button next to a question regenerates that question, and the **"🔀 Shift"** button lists replacement candidates together with their largest similarity to the rest of the set.
-9. Click **"3. 🖨 Print View"** for the A4 paper. **"Teacher View (Show Answer Keys)"** shows the generated answer keys.
+6. To run the selection algorithm of the manuscript, click **"🎨 Graph Coloring — Fill All Parts (A, B, C × 3 Sets)"**. Each part also has its own **"🎨 Graph Coloring (3 Sets)"** button, which runs the algorithm for that part only and keeps the parts already filled. (The **"✨ Auto-Fill Part A / B / C"** buttons fill one part without the graph-coloring step.)
+7. The panel under Step 1 shows the measurements of each part: pool size, edges, threshold, forced questions and times. The **SET-I / SET-II / SET-III** buttons show the three sets.
+8. The **"📊 Live OBE Tracker"** shows the CO and Bloom-level distribution of the set on the screen.
+9. Every question remains editable. The **"✨ Gemini AI"** button next to a question regenerates that question, and the **"🔀 Shift"** button lists replacement candidates together with their largest similarity to the other questions of the same paper (the other sets are not checked).
+10. Click **"2. 💾 Save to Bank"**, then **"3. 🖨 Print View"** for the A4 paper. **"Teacher View (Show Answer Keys)"** shows the generated answer keys. A saved paper can be reopened with **"✏️ Edit"** in **"📂 My Saved Papers"**, where the **"📊 Report"** button gives the OBE Quality Report.
 
 **Notes for testing**
 
 - **Strict mode** (a checkbox in the Fill All panel) is on by default. If the embedding service is unavailable, a run then stops instead of falling back to a weaker word-based (TF-IDF) similarity.
 - The demonstration uses the free tier of the Gemini API, which allows about 1 000 embedded texts per day. If a run reports a quota or Strict-mode message, please wait a minute and try again.
-- A complete Fill All run usually takes from a few seconds to about two minutes. Almost all of this time is spent waiting for the language model and the embedding service.
+- Messages such as **"HTTP 503"** (the language-model service is busy) or **"invalid JSON format"** (the model returned a malformed answer) come from the language model, not from the selection step. Please wait a few minutes and run that part again with its own button.
+- The SET-I / SET-II / SET-III buttons reload the sets chosen by the algorithm, so edits made in the editor are lost when the set is switched. Please save a paper before switching sets, and reopen it from **"📂 My Saved Papers"**.
+- One part usually takes from a few seconds to about three minutes, so a Fill All run (three parts) can take several minutes. Almost all of this time is spent waiting for the language model and the embedding service.
 
 ## ⏱️ Running time
 
-The manuscript reports 47 runs logged by the deployed portal between 10 and 12 December 2026:
+The manuscript reports 47 runs logged by the deployed portal between 10 and 12 December 2026 (each run selects the three sets of one part):
 
 - The selection step itself (graph construction and coloring) took a median of **14 ms** (maximum 180 ms).
 - A whole run took a median of **23.2 s** (range 5.1–128.8 s), most of it spent on calls to the language model and the embedding service.
@@ -58,11 +61,23 @@ Reviewers can see the duration of each server call in the **Network** tab of the
 
 ## 📊 Example artifacts
 
-The folder [`Validation Proofs`](./Validation%20Proofs) contains one example run on the Graph Theory syllabus below:
+The folder [`Validation Proofs`](./Validation%20Proofs) contains one example run on the Graph Theory syllabus below. The run was made on 15 December 2026, after the 47 runs reported in the manuscript.
 
 1. **`Demo_Syllabus.pdf`**: the syllabus given to the portal.
-2. **`Demo_Question_Paper_Student_View.pdf`**: the generated question paper.
-3. **`Demo_Question_Paper_Teacher_View.pdf`**: the same paper with the generated answer keys and value points.
+2. **`Graph_Coloring_Panel.png`**: the measurements shown by the portal for Parts A, B and C.
+3. **`SET_I.pdf`**, **`SET_II.pdf`**, **`SET_III.pdf`**: the three question papers (student view).
+4. **`SET_I_STAFF_VIEW.pdf`**, **`SET_II_STAFF_VIEW.pdf`**, **`SET_III_STAFF_VIEW.pdf`**: the same papers with the generated answer keys and value points (teacher view).
+
+**What the run produced.** Parts A and B were completed at the starting threshold τ = 0.85, with no forced question. In Part C, 25 of the 54 generated questions were near-duplicates. The threshold was raised to 0.92, two questions were placed as forced, and SET-III received 9 of its 10 questions.
+
+**What the teacher changed before printing.** As the manuscript recommends, the papers were reviewed and edited in the portal:
+
+- The empty place, SET-III Q25(b), was filled with the Shift button.
+- SET-II Q21(b) and SET-III Q22(b) were replaced with Shift at level L4, because Part C of these sets had fewer L3–L4 questions than the tier minimum.
+- Three multiple-choice questions were replaced with Shift: SET-I Q3 (it contained its own answer), SET-II Q2 (a symbol was printed incorrectly) and SET-II Q13 (two options were correct).
+- One option of SET-III Q13 was edited, because two of its options were correct.
+
+The panel image therefore shows the run before these edits, and the PDF files show the papers after them.
 
 These files are examples, not evidence of correctness. In the faculty evaluation reported in the manuscript, the answer keys were judged correct for 85.0% of 300 generated questions (first-round ratings), so generated answer keys must be checked by the teacher.
 
